@@ -11,7 +11,7 @@ Final project, Trustworthy Deep Learning. Question: when we generate tasks whose
 | Proposal item | Where | Status |
 |---|---|---|
 | RQ1 effectiveness (Qwen3.5-9B) | `code/`, `analysis/significance.py` | recorded results, single greedy run |
-| RQ2 efficiency on DABstep | `analysis/rq2_efficiency.py` | **not run on DABstep**; script only |
+| RQ2 efficiency on DABstep | `audit/rq2_notes.py`, `audit/rq2/` | exploratory: base vs workspace notes (no weight training); `analysis/rq2_efficiency.py` not run |
 | RQ3 gold-error audit | `audit/` | 40 of ~100 tasks, with a simplified generator (no typed graphs, perturbed wrong solutions or difficulty filter) |
 | Case study of two official questions | – | not done; `analysis/case_study.md` covers two audit failures instead |
 | Difficulty-filter ablation (optional) | – | not done |
@@ -46,3 +46,17 @@ The first run cost about $18. Model outputs are not deterministic, so numbers wi
 ## Authorship and AI assistance
 - `code/` is shared research code from a collaborative project; it is not solely the course author's work.
 - `audit/` and `analysis/` were written for this course with AI assistance (Claude); the author ran the audit and confirmed the review labels.
+
+## RQ2 exploratory run
+
+Qwen3.5-9B through OpenRouter, with and without model-written workspace notes; 17 reviewed generated questions, 3 sampled runs, paired bootstrap over questions.
+
+| metric | base | notes | difference (95% CI) |
+|---|---|---|---|
+| accuracy (%) | 64.7 | 58.8 | -5.9 [-23.5, 9.8] |
+| turns | 6.5 | 6.5 | 0.0 [-0.8, 0.7] |
+| prompt tokens | 20,609 | 33,582 | +12,972 [6,150, 20,857] |
+
+The notes (`audit/rq2/notes.md`) contain errors: they say `capture_delay` cannot be determined (it is in `merchant_data.json`, which the note writer was not shown) and omit that empty lists in `fees.json` act as wildcards. They were kept as generated.
+
+Rerun (needs `OPENROUTER_API_KEY`, `audit/data/context`, `audit/out/tasks.jsonl`): `cd audit && python rq2_notes.py`. Saved results are reused; delete `audit/rq2/` to run from scratch.
