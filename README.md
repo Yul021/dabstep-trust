@@ -44,9 +44,7 @@ The first run cost about $18. Model outputs are not deterministic, so numbers wi
 - `significance.py` starts from recorded discordant counts. Per-question model outputs, adapters and answer keys are not included, so training results cannot be reproduced from this repository.
 
 ## Authorship and AI assistance
-This is a solo project. I designed the study, ran the audit and the notes experiment,
-confirmed the review labels. An AI assistant (Claude) was used to write the some of the 
-code, to assist the gold-answer review, and modify this report.
+This is a solo project. I designed the study, ran the audit and the notes experiment, and confirmed the review labels. code/ is from my own earlier research (code/third_party/dabstep/ comes from the DABstep release). An AI assistant (Claude) was used to write some of the code, to assist the gold-answer review, and to revise the report.
 
 ## RQ2 exploratory run
 
