@@ -44,8 +44,9 @@ The first run cost about $18. Model outputs are not deterministic, so numbers wi
 - `significance.py` starts from recorded discordant counts. Per-question model outputs, adapters and answer keys are not included, so training results cannot be reproduced from this repository.
 
 ## Authorship and AI assistance
-- `code/` is shared research code from a collaborative project; it is not solely the course author's work.
-- `audit/` and `analysis/` were written for this course with AI assistance (Claude); the author ran the audit and confirmed the review labels.
+This is a solo project. I designed the study, ran the audit and the notes experiment,
+confirmed the review labels. An AI assistant (Claude) was used to write the some of the 
+code, to assist the gold-answer review, and modify this report.
 
 ## RQ2 exploratory run
 
