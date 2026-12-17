@@ -54,7 +54,7 @@ Qwen3.5-9B through OpenRouter, with and without model-written workspace notes; 1
 |---|---|---|---|
 | accuracy (%) | 64.7 | 58.8 | -5.9 [-23.5, 9.8] |
 | turns | 6.5 | 6.5 | 0.0 [-0.8, 0.7] |
-| prompt tokens | 20,609 | 33,582 | +12,972 [6,150, 20,857] |
+| prompt tokens | 20,609 | 33,582 | +12,972 [6,244, 20,536] |
 
 The notes (`audit/rq2/notes.md`) contain errors: they say `capture_delay` cannot be determined (it is in `merchant_data.json`, which the note writer was not shown) and omit that empty lists in `fees.json` act as wildcards. They were kept as generated.
 
